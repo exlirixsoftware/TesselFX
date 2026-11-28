@@ -55,8 +55,8 @@
             uses API that exists since JavaFX 21 and its class files target Java 17, so it also works with older JavaFX
             versions: build against one with e.g. -Djavafx.version=21.0.11 (JavaFX 21 needs JDK 17+, JavaFX 26 needs JDK 24+).
         -->
-        <javafx.version>26.0.2</javafx.version>
-        <java.release>26</java.release>
+        <javafx.version>21.0.3</javafx.version>
+        <java.release>17</java.release>
     </properties>
 
     <dependencyManagement>

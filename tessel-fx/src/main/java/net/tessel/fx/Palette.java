@@ -49,6 +49,12 @@ public final class Palette {
     public final Color shadow;
 
     /**
+     * Eight distinguishable colors for chart series, in the order they are handed out: the first is the accent color.
+     * Also available to style sheets as {@code -tsl-series-1} ... {@code -tsl-series-8}.
+     */
+    public final Color[] series;
+
+    /**
      * @param dark         true for the dark palette
      * @param customAccent a custom accent color, or null for the built-in indigo accent
      */
@@ -99,6 +105,18 @@ public final class Palette {
             accentSubtle = mix(c, surface, dark ? 0.78 : 0.88);
             onAccent = luminance(c) > 0.5 ? rgb(0x111418) : Color.WHITE;
         }
+
+        // cyan, amber, green, pink, violet, blue, red: tuned so that neighbours stay apart in light and dark
+        series = new Color[] {
+                accent,
+                rgb(dark ? 0x22D3EE : 0x0891B2),
+                rgb(dark ? 0xFBBF24 : 0xD97706),
+                rgb(dark ? 0x34D399 : 0x059669),
+                rgb(dark ? 0xF472B6 : 0xDB2777),
+                rgb(dark ? 0xA78BFA : 0x7C3AED),
+                rgb(dark ? 0x60A5FA : 0x2563EB),
+                rgb(dark ? 0xF87171 : 0xDC2626)
+        };
     }
 
     /** Linear blend from {@code from} to {@code to}; {@code amount} 0 = from, 1 = to. The result is opaque. */
@@ -163,6 +181,9 @@ public final class Palette {
         var(sb, "info", info);
         var(sb, "info-subtle", infoSubtle);
         var(sb, "shadow", shadow);
+        for (int i = 0; i < series.length; i++) {
+            var(sb, "series-" + (i + 1), series[i]);
+        }
         // The default icon color: icons follow the text color of the control that contains them.
         sb.append("  -tsl-icon-color: ").append(css(text)).append(";\n");
         // Re-map the Modena (built-in theme) base colors so unstyled controls fit the palette.

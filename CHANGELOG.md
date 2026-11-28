@@ -8,7 +8,36 @@ that break existing code would raise the major version.
 
 | Version | Date       | Summary |
 | ------- | ---------- | ------- |
+| [Unreleased](#unreleased) | - | Charts: cartesian (secondary axis, horizontal bars, time axis), donut, gauge, sparkline and stat tile. `ChatView` for AI agent conversations. |
 | [1.0.0](#100---2026-10-12) | 2026-10-12 | First release: themeable style sheet for every standard JavaFX control, the core Tessel components, a window with a Tessel title bar, and the gallery. |
+
+---
+
+## [Unreleased]
+
+### Added
+
+- **Charts** (`net.tessel.fx.charts`), drawn on canvases in the theme colors, with a grow-in animation and hover tooltips:
+  - **`CartesianChart`** with `ChartSeries` of type `LINE`, `AREA`, `BAR` or `SCATTER` that can be mixed on one chart; category
+    or numeric X axis, nice axis scales, stacked bars and areas, smooth monotone curves, value labels, fixed ranges, axis titles
+    and number formatters; a guide line and a tooltip with the values at the pointer; a legend whose entries hide and show series.
+    - **Secondary Y axis**: `ChartSeries.setAxis(YAxis.SECONDARY)` plots a series on its own scale at the right edge, with
+      `setY2Title`, `setY2Min`, `setY2Max` and `setY2Formatter`.
+    - **Horizontal bars**: `setOrientation(Orientation.HORIZONTAL)` draws bar series as rows, grouped or stacked.
+    - **Time axis**: `setTimeAxis(true)` reads X as epoch milliseconds (`ChartSeries.add(Instant | LocalDateTime | LocalDate, y)`)
+      and ticks on whole seconds, minutes, hours, days, Mondays, months or years in `setTimeZone(...)`, also across daylight saving.
+  - **`DonutChart`**: donut or pie, center readout, hover pop-out, legend with shares, slice click handler.
+  - **`RadialGauge`** with threshold zones and an animated arc, **`Sparkline`** (line, area, bars) and **`StatTile`** (value, change,
+    trend).
+- **`Palette.series`**: eight chart colors per theme (the first is the accent), also available to style sheets as
+  `-tsl-series-1` ... `-tsl-series-8`.
+- The charts that come with JavaFX (`LineChart`, `AreaChart`, `BarChart`, `ScatterChart`, `PieChart`) are restyled by the style
+  sheet: axes, grid, legend, series colors, rounded bars.
+- `Symbol.CHART` icon and a **Charts** page in the gallery.
+- **`ChatView`**: a chat panel for talking to an AI agent embedded in your app - a scrolling list of `ChatMessage`
+  bubbles (`Role.USER` / `AGENT` / `SYSTEM`) plus a send bar. `ChatMessage.appendText(...)` grows a reply as it
+  streams in, `setAgentTyping(true)` shows a pulsing typing indicator, and the view auto-scrolls to new messages
+  unless the person has scrolled up to read earlier ones. A **Chat** page in the gallery demonstrates it.
 
 ---
 

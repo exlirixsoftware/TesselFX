@@ -115,6 +115,7 @@ final class IconData {
             Map.entry("drive", "<path d=\"M4 11l2-5h8l2 5v4.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11Z\"/><line x1=\"4\" y1=\"11\" x2=\"16\" y2=\"11\"/><circle cx=\"13.5\" cy=\"13.8\" r=\"0.8\" fill=\"currentColor\" stroke=\"none\"/>"),
             Map.entry("desktop", "<rect x=\"3\" y=\"4\" width=\"14\" height=\"9\" rx=\"1.5\"/><line x1=\"8\" y1=\"16.5\" x2=\"12\" y2=\"16.5\"/><line x1=\"10\" y1=\"13\" x2=\"10\" y2=\"16.5\"/>"),
             Map.entry("new-folder", "<path d=\"M3 6.3h5l2 2h7v8.4H3V6.3Z\"/><line x1=\"10\" y1=\"10.5\" x2=\"10\" y2=\"14.5\"/><line x1=\"8\" y1=\"12.5\" x2=\"12\" y2=\"12.5\"/>"),
-            Map.entry("view-details", "<rect x=\"3.5\" y=\"4\" width=\"13\" height=\"12\" rx=\"1.5\"/><line x1=\"3.5\" y1=\"8\" x2=\"16.5\" y2=\"8\"/><line x1=\"3.5\" y1=\"12\" x2=\"16.5\" y2=\"12\"/><line x1=\"8\" y1=\"4\" x2=\"8\" y2=\"16\"/>")
+            Map.entry("view-details", "<rect x=\"3.5\" y=\"4\" width=\"13\" height=\"12\" rx=\"1.5\"/><line x1=\"3.5\" y1=\"8\" x2=\"16.5\" y2=\"8\"/><line x1=\"3.5\" y1=\"12\" x2=\"16.5\" y2=\"12\"/><line x1=\"8\" y1=\"4\" x2=\"8\" y2=\"16\"/>"),
+            Map.entry("chart", "<line x1=\"3.5\" y1=\"16.5\" x2=\"16.5\" y2=\"16.5\"/><rect x=\"4.5\" y=\"10\" width=\"2.8\" height=\"6.5\" rx=\"0.7\"/><rect x=\"8.6\" y=\"5\" width=\"2.8\" height=\"11.5\" rx=\"0.7\"/><rect x=\"12.7\" y=\"8\" width=\"2.8\" height=\"8.5\" rx=\"0.7\"/>")
     );
 }

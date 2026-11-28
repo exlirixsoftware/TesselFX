@@ -24,7 +24,9 @@ public enum Symbol {
     /** A page with a folded corner. */
     FILE,
     /** File chooser glyphs. */
-    DRIVE, DESKTOP, NEW_FOLDER, VIEW_DETAILS;
+    DRIVE, DESKTOP, NEW_FOLDER, VIEW_DETAILS,
+    /** A bar chart. */
+    CHART;
 
     /** The key of this glyph in the icon table (the lower-case name with dashes). */
     public String key() {

@@ -676,6 +676,7 @@
     -fx-shape: "M0 0 L1.1 -1.1 L4.5 2.3 L7.9 -1.1 L9 0 L4.5 4.5 Z";
     -fx-padding: 2.5 5 2.5 5;
     -fx-rotate: -90;
+    -fx-translate-y: 4;
 }
 .tree-cell:expanded > .tree-disclosure-node > .arrow { -fx-rotate: 0; }
 
@@ -1553,3 +1554,256 @@
     -fx-padding: 14 16 14 16;
     -fx-spacing: 8;
 }
+
+/* ======================================================================================== chat */
+
+.tsl-chat-scroll,
+.tsl-chat-scroll > .viewport { -fx-background-color: transparent; }
+.tsl-chat-messages { -fx-padding: 16; }
+
+.tsl-chat-placeholder {
+    -fx-text-fill: -tsl-text-tertiary;
+    -fx-font-size: 14px;
+}
+
+.tsl-chat-bubble {
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+}
+.tsl-chat-bubble.tsl-chat-user {
+    -fx-background-color: -tsl-accent;
+    -fx-text-fill: -tsl-on-accent;
+    -fx-background-radius: 14 14 2 14;
+}
+.tsl-chat-bubble.tsl-chat-agent {
+    -fx-background-color: -tsl-subtle;
+    -fx-text-fill: -tsl-text;
+    -fx-background-radius: 14 14 14 2;
+}
+.tsl-chat-system {
+    -fx-text-fill: -tsl-text-tertiary;
+    -fx-font-size: 12px;
+    -fx-padding: 4 0 4 0;
+}
+
+.tsl-chat-typing { -fx-padding: 10 14 10 14; }
+.tsl-chat-typing-dot { -fx-fill: -tsl-text-tertiary; }
+
+.tsl-chat-input-bar {
+    -fx-background-color: -tsl-border, -tsl-input;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 16, 15;
+    -fx-padding: 6 6 6 14;
+    -fx-spacing: 8;
+}
+.tsl-chat-input,
+.tsl-chat-input:hover,
+.tsl-chat-input:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-min-height: 22px;
+    -fx-padding: 0;
+}
+.tsl-chat-input .content { -fx-background-color: transparent; -fx-padding: 6 0 6 0; }
+.tsl-chat-input > .scroll-pane,
+.tsl-chat-input > .scroll-pane > .viewport { -fx-background-color: transparent; }
+
+.tsl-chat-send {
+    -fx-min-width: 34px;
+    -fx-pref-width: 34px;
+    -fx-max-width: 34px;
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
+    -fx-background-radius: 17;
+    -fx-padding: 0;
+    -fx-alignment: center;
+}
+.tsl-chat-send:disabled { -fx-opacity: 0.5; }
+
+
+/* ======================================================================================== charts */
+
+/* --- Tessel charts (net.tessel.fx.charts): the plots are drawn on canvases in the palette colors; this styles the parts around them */
+
+.tsl-chart { -fx-padding: 4; }
+.tsl-chart-title { -fx-font-size: 16px; -fx-text-fill: -tsl-text; }
+.tsl-chart-subtitle { -fx-font-size: 12px; -fx-text-fill: -tsl-text-secondary; }
+.tsl-chart-plot { -fx-background-color: transparent; }
+
+.tsl-legend-horizontal { -fx-padding: 8 0 0 0; }
+.tsl-legend-vertical { -fx-padding: 0 0 0 16; -fx-alignment: center-left; }
+.tsl-legend-item {
+    -fx-padding: 4 8 4 6;
+    -fx-background-radius: 6;
+}
+.tsl-legend-toggle { -fx-cursor: hand; }
+.tsl-legend-toggle:hover { -fx-background-color: -tsl-control-hover; }
+.tsl-legend-item:off { -fx-opacity: 0.45; }
+.tsl-legend-dot {
+    -fx-min-width: 10px; -fx-pref-width: 10px; -fx-max-width: 10px;
+    -fx-min-height: 10px; -fx-pref-height: 10px; -fx-max-height: 10px;
+    -fx-background-radius: 5;
+}
+.tsl-legend-label { -fx-text-fill: -tsl-text; -fx-font-size: 13px; }
+.tsl-legend-value { -fx-text-fill: -tsl-text-secondary; -fx-font-size: 13px; }
+.tessel-root:keyboard .tsl-legend-item:focused {
+    -fx-border-color: -tsl-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-border-insets: 1;
+}
+
+.tsl-chart-tooltip {
+    -fx-background-color: -tsl-border, -tsl-surface-alt;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 9 12 9 12;
+    -fx-min-width: 130px;
+    -fx-effect: dropshadow(gaussian, -tsl-shadow, 16, 0.0, 0, 4);
+}
+.tsl-chart-tooltip-title { -fx-font-size: 12px; -fx-text-fill: -tsl-text-secondary; }
+.tsl-chart-tooltip-name { -fx-font-size: 13px; -fx-text-fill: -tsl-text-secondary; }
+.tsl-chart-tooltip-value { -fx-font-size: 13px; -fx-text-fill: -tsl-text; }
+.tsl-chart-tooltip-dot {
+    -fx-min-width: 8px; -fx-pref-width: 8px; -fx-max-width: 8px;
+    -fx-min-height: 8px; -fx-pref-height: 8px; -fx-max-height: 8px;
+    -fx-background-radius: 4;
+}
+
+.tsl-stat-tile { -fx-min-width: 240px; }
+.tsl-stat-title { -fx-font-size: 13px; -fx-text-fill: -tsl-text-secondary; }
+.tsl-stat-value { -fx-font-size: 28px; -fx-text-fill: -tsl-text; }
+.tsl-stat-delta { -fx-font-size: 13px; -fx-text-fill: -tsl-text-secondary; }
+.tsl-stat-caption { -fx-font-size: 12px; -fx-text-fill: -tsl-text-tertiary; }
+.tsl-delta-good .tsl-stat-delta { -fx-text-fill: -tsl-success; }
+.tsl-delta-good { -tsl-icon-color: -tsl-success; }
+.tsl-delta-bad .tsl-stat-delta { -fx-text-fill: -tsl-danger; }
+.tsl-delta-bad { -tsl-icon-color: -tsl-danger; }
+.tsl-delta-neutral { -tsl-icon-color: -tsl-text-secondary; }
+
+/* --- the charts that come with JavaFX (LineChart, AreaChart, BarChart, ScatterChart, PieChart...) */
+
+.chart { -fx-padding: 4; }
+.chart-title { -fx-font-size: 16px; -fx-text-fill: -tsl-text; }
+.chart-content { -fx-padding: 6; }
+.chart-legend { -fx-background-color: transparent; -fx-padding: 6; }
+.chart-legend-item { -fx-text-fill: -tsl-text; -fx-font-size: 13px; -fx-padding: 2 8 2 4; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines { -fx-stroke: -tsl-border; }
+.chart-horizontal-grid-lines { -fx-stroke-dash-array: null; }
+.chart-alternative-column-fill,
+.chart-alternative-row-fill { -fx-fill: transparent; -fx-stroke: transparent; }
+.chart-vertical-zero-line,
+.chart-horizontal-zero-line { -fx-stroke: -tsl-border-strong; }
+.axis {
+    -fx-tick-label-fill: -tsl-text-secondary;
+    -fx-tick-label-font-size: 12px;
+    -fx-tick-length: 5;
+}
+.axis:top { -fx-border-color: transparent transparent -tsl-border transparent; }
+.axis:bottom { -fx-border-color: -tsl-border transparent transparent transparent; }
+.axis:left { -fx-border-color: transparent -tsl-border transparent transparent; }
+.axis:right { -fx-border-color: transparent transparent transparent -tsl-border; }
+.axis-tick-mark,
+.axis-minor-tick-mark { -fx-stroke: -tsl-border-strong; }
+.axis-label { -fx-text-fill: -tsl-text-secondary; -fx-font-size: 12px; }
+.chart-series-line,
+.chart-series-area-line { -fx-stroke-width: 2.25px; }
+.chart-symbol,
+.chart-line-symbol,
+.chart-area-symbol { -fx-background-radius: 5px; -fx-padding: 4px; }
+.chart-bar { -fx-bar-fill: -tsl-series-1; -fx-background-radius: 4 4 0 0; }
+.chart-bar.negative { -fx-background-radius: 0 0 4 4; }
+.chart-pie { -fx-pie-color: -tsl-series-1; -fx-border-color: -tsl-surface; -fx-border-width: 2; }
+.chart-pie-label { -fx-fill: -tsl-text; -fx-text-fill: -tsl-text; -fx-font-size: 12px; }
+.chart-pie-label-line { -fx-stroke: -tsl-border-strong; }
+
+.default-color0.chart-series-line,
+.default-color0.chart-series-area-line { -fx-stroke: -tsl-series-1; }
+.default-color0.chart-line-symbol,
+.default-color0.chart-area-symbol,
+.default-color0.chart-symbol { -fx-background-color: -tsl-series-1, -tsl-surface; }
+.default-color0.chart-series-area-fill { -fx-fill: -tsl-series-1; -fx-opacity: 0.22; }
+.default-color0.chart-bar { -fx-bar-fill: -tsl-series-1; }
+.default-color0.chart-pie { -fx-pie-color: -tsl-series-1; }
+.default-color0.chart-legend-item .chart-legend-item-symbol,
+.default-color0.chart-legend-item-symbol { -fx-background-color: -tsl-series-1; -fx-background-radius: 5; }
+
+.default-color1.chart-series-line,
+.default-color1.chart-series-area-line { -fx-stroke: -tsl-series-2; }
+.default-color1.chart-line-symbol,
+.default-color1.chart-area-symbol,
+.default-color1.chart-symbol { -fx-background-color: -tsl-series-2, -tsl-surface; }
+.default-color1.chart-series-area-fill { -fx-fill: -tsl-series-2; -fx-opacity: 0.22; }
+.default-color1.chart-bar { -fx-bar-fill: -tsl-series-2; }
+.default-color1.chart-pie { -fx-pie-color: -tsl-series-2; }
+.default-color1.chart-legend-item .chart-legend-item-symbol,
+.default-color1.chart-legend-item-symbol { -fx-background-color: -tsl-series-2; -fx-background-radius: 5; }
+
+.default-color2.chart-series-line,
+.default-color2.chart-series-area-line { -fx-stroke: -tsl-series-3; }
+.default-color2.chart-line-symbol,
+.default-color2.chart-area-symbol,
+.default-color2.chart-symbol { -fx-background-color: -tsl-series-3, -tsl-surface; }
+.default-color2.chart-series-area-fill { -fx-fill: -tsl-series-3; -fx-opacity: 0.22; }
+.default-color2.chart-bar { -fx-bar-fill: -tsl-series-3; }
+.default-color2.chart-pie { -fx-pie-color: -tsl-series-3; }
+.default-color2.chart-legend-item .chart-legend-item-symbol,
+.default-color2.chart-legend-item-symbol { -fx-background-color: -tsl-series-3; -fx-background-radius: 5; }
+
+.default-color3.chart-series-line,
+.default-color3.chart-series-area-line { -fx-stroke: -tsl-series-4; }
+.default-color3.chart-line-symbol,
+.default-color3.chart-area-symbol,
+.default-color3.chart-symbol { -fx-background-color: -tsl-series-4, -tsl-surface; }
+.default-color3.chart-series-area-fill { -fx-fill: -tsl-series-4; -fx-opacity: 0.22; }
+.default-color3.chart-bar { -fx-bar-fill: -tsl-series-4; }
+.default-color3.chart-pie { -fx-pie-color: -tsl-series-4; }
+.default-color3.chart-legend-item .chart-legend-item-symbol,
+.default-color3.chart-legend-item-symbol { -fx-background-color: -tsl-series-4; -fx-background-radius: 5; }
+
+.default-color4.chart-series-line,
+.default-color4.chart-series-area-line { -fx-stroke: -tsl-series-5; }
+.default-color4.chart-line-symbol,
+.default-color4.chart-area-symbol,
+.default-color4.chart-symbol { -fx-background-color: -tsl-series-5, -tsl-surface; }
+.default-color4.chart-series-area-fill { -fx-fill: -tsl-series-5; -fx-opacity: 0.22; }
+.default-color4.chart-bar { -fx-bar-fill: -tsl-series-5; }
+.default-color4.chart-pie { -fx-pie-color: -tsl-series-5; }
+.default-color4.chart-legend-item .chart-legend-item-symbol,
+.default-color4.chart-legend-item-symbol { -fx-background-color: -tsl-series-5; -fx-background-radius: 5; }
+
+.default-color5.chart-series-line,
+.default-color5.chart-series-area-line { -fx-stroke: -tsl-series-6; }
+.default-color5.chart-line-symbol,
+.default-color5.chart-area-symbol,
+.default-color5.chart-symbol { -fx-background-color: -tsl-series-6, -tsl-surface; }
+.default-color5.chart-series-area-fill { -fx-fill: -tsl-series-6; -fx-opacity: 0.22; }
+.default-color5.chart-bar { -fx-bar-fill: -tsl-series-6; }
+.default-color5.chart-pie { -fx-pie-color: -tsl-series-6; }
+.default-color5.chart-legend-item .chart-legend-item-symbol,
+.default-color5.chart-legend-item-symbol { -fx-background-color: -tsl-series-6; -fx-background-radius: 5; }
+
+.default-color6.chart-series-line,
+.default-color6.chart-series-area-line { -fx-stroke: -tsl-series-7; }
+.default-color6.chart-line-symbol,
+.default-color6.chart-area-symbol,
+.default-color6.chart-symbol { -fx-background-color: -tsl-series-7, -tsl-surface; }
+.default-color6.chart-series-area-fill { -fx-fill: -tsl-series-7; -fx-opacity: 0.22; }
+.default-color6.chart-bar { -fx-bar-fill: -tsl-series-7; }
+.default-color6.chart-pie { -fx-pie-color: -tsl-series-7; }
+.default-color6.chart-legend-item .chart-legend-item-symbol,
+.default-color6.chart-legend-item-symbol { -fx-background-color: -tsl-series-7; -fx-background-radius: 5; }
+
+.default-color7.chart-series-line,
+.default-color7.chart-series-area-line { -fx-stroke: -tsl-series-8; }
+.default-color7.chart-line-symbol,
+.default-color7.chart-area-symbol,
+.default-color7.chart-symbol { -fx-background-color: -tsl-series-8, -tsl-surface; }
+.default-color7.chart-series-area-fill { -fx-fill: -tsl-series-8; -fx-opacity: 0.22; }
+.default-color7.chart-bar { -fx-bar-fill: -tsl-series-8; }
+.default-color7.chart-pie { -fx-pie-color: -tsl-series-8; }
+.default-color7.chart-legend-item .chart-legend-item-symbol,
+.default-color7.chart-legend-item-symbol { -fx-background-color: -tsl-series-8; -fx-background-radius: 5; }
