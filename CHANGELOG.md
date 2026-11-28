@@ -8,12 +8,12 @@ that break existing code would raise the major version.
 
 | Version | Date       | Summary |
 | ------- | ---------- | ------- |
-| [Unreleased](#unreleased) | - | Charts: cartesian (secondary axis, horizontal bars, time axis), donut, gauge, sparkline and stat tile. `ChatView` for AI agent conversations. |
+| [1.1.0](#110---2026-11-26) | 2026-11-26 | Charts: cartesian (secondary axis, horizontal bars, time axis), donut, gauge, sparkline and stat tile. `ChatView` for AI agent conversations. |
 | [1.0.0](#100---2026-10-12) | 2026-10-12 | First release: themeable style sheet for every standard JavaFX control, the core Tessel components, a window with a Tessel title bar, and the gallery. |
 
 ---
 
-## [Unreleased]
+## [1.1.0] - 2026-11-26
 
 ### Added
 
