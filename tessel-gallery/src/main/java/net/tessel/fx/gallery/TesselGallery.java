@@ -12,6 +12,8 @@ import net.tessel.fx.TesselTheme;
 import net.tessel.fx.components.NavigationView;
 import net.tessel.fx.components.TesselWindow;
 import net.tessel.fx.gallery.pages.ButtonsPage;
+import net.tessel.fx.gallery.pages.ChartsPage;
+import net.tessel.fx.gallery.pages.ChatPage;
 import net.tessel.fx.gallery.pages.CollectionsPage;
 import net.tessel.fx.gallery.pages.DesignPage;
 import net.tessel.fx.gallery.pages.DialogsPage;
@@ -57,6 +59,8 @@ public class TesselGallery extends Application {
         nav.addItem("Menus", Symbol.GLOBAL_NAV, MenusPage::new);
         nav.addHeader("Components");
         nav.addItem("Feedback", Symbol.INFO, FeedbackPage::new);
+        nav.addItem("Charts", Symbol.CHART, ChartsPage::new);
+        nav.addItem("Chat", Symbol.COMMENT, ChatPage::new);
         nav.addItem("Dialogs", Symbol.MESSAGE, DialogsPage::new);
         nav.addItem("Pickers", Symbol.COLOR, PickersPage::new);
         nav.addItem("Files", Symbol.FOLDER, FilesPage::new);

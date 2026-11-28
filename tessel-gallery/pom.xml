@@ -16,12 +16,11 @@
 
     <properties>
         <!--
-            The gallery is the part you run, so it is built for the JDK that goes with the JavaFX version (parent POM):
-            JavaFX 26 needs JDK 24 or newer, and editors choose the JDK to run it with from this release level. The
-            library (tessel-fx) keeps targeting Java 17. Lower this together with javafx.version, for example
-            -Djavafx.version=21.0.11 -Djava.release=17 (a property from the command line overrides this one too).
+            No java.release here: the gallery is built for the same Java level as the rest (parent POM), which has to be
+            one the JavaFX version there can run on. If you change javafx.version in the parent, change java.release with
+            it (JavaFX 21 needs JDK 17+, JavaFX 26 needs JDK 24+); a gallery compiled for a newer Java than the JDK that
+            runs it fails with "Unsupported major.minor version".
         -->
-        <java.release>26</java.release>
         <!-- the demo app is not part of a release: no Central upload, no javadoc jar -->
         <skipPublishing>true</skipPublishing>
         <maven.javadoc.skip>true</maven.javadoc.skip>

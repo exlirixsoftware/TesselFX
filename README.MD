@@ -6,7 +6,7 @@ A modern, themeable design system for **JavaFX**, matching the design of [Tessel
 - Light, dark and system themes, switchable at runtime - the system theme is followed live on JavaFX 22+
 - Custom accent colors (or the Windows accent)
 - **One style sheet restyles every standard JavaFX control** - rounded, flat, Fluent-inspired: buttons, text inputs, combo boxes, spinners, sliders, progress bars, check boxes, radio buttons, lists, tables, trees, tab panes, menus, tool tips, tool bars, split panes, titled panes, date and color pickers, `Alert` and `Dialog`
-- Modern components: `TesselWindow` (custom title bar), `NavigationView`, `TabView`, `ContentDialog`, `TeachingTip`, `Snackbar`, `InfoBar`, `Card`, `SettingsCard`, `Expander`, `BreadcrumbBar`, `SplitButton`, `DropDownButton`, `NumberBox`, `ColorPickerPane`, `TesselDialog`, `TesselFileChooser` / `FileBrowser`, `ToggleSwitch`, `ProgressRing`, `Badge`, `Avatar`, `TextBlock`, `Icon`
+- Modern components: `TesselWindow` (custom title bar), `NavigationView`, `TabView`, `ContentDialog`, `TeachingTip`, `Snackbar`, `InfoBar`, `Card`, `SettingsCard`, `Expander`, `BreadcrumbBar`, `SplitButton`, `DropDownButton`, `NumberBox`, `ColorPickerPane`, `CartesianChart` / `DonutChart` / `RadialGauge` / `Sparkline` / `StatTile`, `TesselDialog`, `TesselFileChooser` / `FileBrowser`, `ChatView`, `ToggleSwitch`, `ProgressRing`, `Badge`, `Avatar`, `TextBlock`, `Icon`
 - 104 vector icons that follow the text color and look the same on Windows, macOS and Linux - no icon font needed
 - Java 17+, JavaFX 21+, **zero dependencies** besides JavaFX itself
 
@@ -260,6 +260,75 @@ picker.colorProperty().addListener((o, was, is) -> use(is));
 ```
 
 A saturation / brightness square, a hue slider, an optional opacity slider, a hex field, RGB(A) number boxes and a row of swatches.
+
+### Charts
+
+`net.tessel.fx.charts` has line, area, bar and scatter charts, donuts and pies, gauges and sparklines. They are drawn on canvases
+in the colors of the active theme (and follow it when it changes), animate in when they first appear, and show a hover guide
+and tooltip. Clicking a legend entry hides or shows its series.
+
+```java
+CartesianChart chart = new CartesianChart();
+chart.setTitle("Revenue");
+chart.getCategories().addAll("Jan", "Feb", "Mar", "Apr");            // a category axis; without categories X is numeric
+chart.getSeries().add(new ChartSeries("2026", SeriesType.BAR, 12, 19, 8, 24));      // x = 0, 1, 2, 3
+chart.getSeries().add(new ChartSeries("Target", SeriesType.LINE, 15, 15, 18, 20));  // series types can be mixed
+chart.setYFormatter(v -> "$" + v.intValue() + "k");
+```
+
+The three extras on `CartesianChart`:
+
+```java
+// a second value axis: amounts on the left, a percentage on the right
+ChartSeries margin = new ChartSeries("Margin", SeriesType.LINE, 18, 19, 21, 24);
+margin.setAxis(YAxis.SECONDARY);
+chart.getSeries().add(margin);
+chart.setY2Formatter(v -> Math.round(v) + "%");
+
+// horizontal bars: the first category is at the top (needs categories)
+chart.setOrientation(Orientation.HORIZONTAL);
+
+// a time axis
+CartesianChart load = new CartesianChart();
+load.setTimeAxis(true);                       // load.setTimeZone(ZoneId.of("UTC")) to tick in another zone
+ChartSeries cpu = new ChartSeries("CPU", SeriesType.AREA);
+cpu.add(Instant.parse("2026-03-01T10:00:00Z"), 38);
+cpu.add(LocalDate.of(2026, 3, 2), 41);        // LocalDate and LocalDateTime are read in the system zone
+load.getSeries().add(cpu);
+```
+
+| Component | What it shows |
+| --- | --- |
+| `CartesianChart` | `LINE`, `AREA`, `BAR` and `SCATTER` series on shared axes. `setStacked(true)` stacks bars and areas, `setSmooth(true)` draws curves that never overshoot the data, `setShowValueLabels(true)` writes the values above bars. The X axis is a category axis when `getCategories()` has entries and a numeric one otherwise (`ChartSeries.add(x, y)`); axis ranges, titles and number formats can be set. A series with `setAxis(YAxis.SECONDARY)` gets its own scale on the right (`setY2Title`, `setY2Formatter`, ...), `setOrientation(Orientation.HORIZONTAL)` turns bar series into rows, and `setTimeAxis(true)` reads X as epoch milliseconds (`series.add(Instant.now(), 42)`) with ticks on whole hours, days, weeks or months. |
+| `DonutChart` | Shares of a whole as a ring, or as a pie with `setInnerRadius(0)`. The center shows the total, or the slice under the pointer. `addSlice("Search", 4200)`, `setOnSliceClick(...)`. |
+| `RadialGauge` | One value on an arc; `addZone(60, Severity.SUCCESS)` turns it green, orange or red by range. The arc animates when `setValue` changes. |
+| `Sparkline` | A tiny trend without axes, as `Kind.LINE`, `AREA` or `BAR`, for tables and cards. |
+| `StatTile` | A card with a title, a value, a change in percent (green or red, `setPositiveIsGood(false)` for costs) and a sparkline. |
+
+```java
+DonutChart traffic = new DonutChart();
+traffic.addSlice("Search", 4200);
+traffic.addSlice("Direct", 2100);
+traffic.setCenterSubText("visits");
+
+RadialGauge cpu = new RadialGauge();
+cpu.setLabel("CPU");
+cpu.setValueFormatter(v -> Math.round(v) + "%");
+cpu.addZone(60, Severity.SUCCESS);
+cpu.addZone(85, Severity.WARNING);
+cpu.addZone(100, Severity.ERROR);
+cpu.setValue(72);
+
+StatTile revenue = new StatTile("Revenue", "$48,210");
+revenue.setDelta(4.2);
+revenue.setDeltaCaption("vs last month");
+revenue.setTrend(31, 33, 32, 38, 41, 40, 48);
+```
+
+Series that have no color of their own take the next of eight theme colors (`Palette.series`, the first is the accent color, also
+`-tsl-series-1` ... `-tsl-series-8` in style sheets). Changing a series, a slice or any property redraws the chart; `replay()`
+plays the grow-in animation again, `setAnimate(false)` turns it off. The charts that come with JavaFX (`LineChart`, `BarChart`,
+`PieChart`, ...) are restyled by the style sheet and use the same colors.
 
 ### Windows and dialogs
 

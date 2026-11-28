@@ -6,6 +6,7 @@ module net.tessel.fx {
     requires transitive javafx.controls;
 
     exports net.tessel.fx;
+    exports net.tessel.fx.charts;
     exports net.tessel.fx.components;
     exports net.tessel.fx.icons;
 }
